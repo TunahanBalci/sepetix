@@ -1,0 +1,360 @@
+/* ItemCard Component Styles */
+.itemcard-component.item-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  cursor: pointer;
+  display: block;
+  height: 380px;
+  margin-bottom: 20px;
+}
+
+.itemcard-component.item-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.itemcard-component .item-image-container {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background-color: #f8f9fa;
+}
+
+.itemcard-component .saved-icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 2;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.itemcard-component .saved-icon:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: scale(1.1);
+}
+
+.itemcard-component .saved-icon svg {
+  width: 18px;
+  height: 18px;
+  color: #64748b;
+  transition: color 0.2s ease;
+}
+
+.itemcard-component .saved-icon.saved {
+  background: rgba(239, 68, 68, 0.9);
+}
+
+.itemcard-component .saved-icon.saved svg {
+  color: white;
+}
+
+.itemcard-component .saved-icon.saved:hover {
+  background: rgba(239, 68, 68, 1);
+}
+
+.itemcard-component .saved-icon:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.itemcard-component .item-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.3s ease;
+}
+
+.itemcard-component.item-card:hover .item-image {
+  transform: scale(1.05);
+}
+
+.itemcard-component .item-actions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.itemcard-component.item-card:hover .item-actions {
+  opacity: 1;
+}
+
+.itemcard-component .edit-btn, 
+.itemcard-component .delete-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.itemcard-component .edit-btn {
+  background: rgba(59, 130, 246, 0.9);
+  color: white;
+}
+
+.itemcard-component .edit-btn:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 1);
+  transform: scale(1.05);
+}
+
+.itemcard-component .delete-btn {
+  background: rgba(239, 68, 68, 0.9);
+  color: white;
+}
+
+.itemcard-component .delete-btn:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 1);
+  transform: scale(1.05);
+}
+
+.itemcard-component .edit-btn:disabled, 
+.itemcard-component .delete-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.itemcard-component .item-content {
+  padding: 16px;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+}
+
+.itemcard-component .item-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 6px 0;
+  color: #1f2937;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemcard-component .item-description {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: 32px;
+}
+
+.itemcard-component .item-price {
+  margin: 8px 0;
+}
+
+.itemcard-component .item-price .price {
+  font-size: 16px;
+  font-weight: 700;
+  color: #059669;
+}
+
+.itemcard-component .item-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.itemcard-component .stock-badge {
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.itemcard-component .stock-badge.low-stock {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.itemcard-component .stock-badge.very-low-stock {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.itemcard-component .stock-badge.out-of-stock {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.itemcard-component .additional-images-count {
+  font-size: 12px;
+  color: #6b7280;
+  text-align: center;
+  padding: 4px 8px;
+  background: #f3f4f6;
+  border-radius: 6px;
+  margin: 8px 0 0 0;
+  flex-shrink: 0;
+}
+
+.itemcard-component .quick-add-section {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
+  flex-shrink: 0;
+}
+
+.itemcard-component .quick-add-btn {
+  width: 100%;
+  padding: 10px 12px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.itemcard-component .quick-add-btn:hover:not(:disabled) {
+  background: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.itemcard-component .quick-add-btn:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.itemcard-component .quick-add-btn.adding {
+  background: #10b981;
+  animation: addSuccess 0.6s ease;
+}
+
+@keyframes addSuccess {
+  0% { 
+    background: #3b82f6;
+    transform: scale(1);
+  }
+  50% { 
+    background: #10b981;
+    transform: scale(1.05);
+  }
+  100% { 
+    background: #10b981;
+    transform: scale(1);
+  }
+}
+
+.itemcard-component .quick-add-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.itemcard-component .adding-text {
+  animation: fadeInOut 1s ease;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .itemcard-component.item-card {
+    margin-bottom: 16px;
+    height: 350px;
+  }
+  
+  .itemcard-component .item-image-container {
+    height: 180px;
+  }
+  
+  .itemcard-component .item-content {
+    padding: 14px;
+    height: 170px;
+  }
+  
+  .itemcard-component .item-title {
+    font-size: 13px;
+  }
+  
+  .itemcard-component .item-description {
+    font-size: 11px;
+    height: 28px;
+  }
+  
+  .itemcard-component .item-price .price {
+    font-size: 15px;
+  }
+  
+  .itemcard-component .quick-add-btn {
+    padding: 10px;
+    font-size: 12px;
+  }
+  
+  .itemcard-component .item-actions {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .itemcard-component.item-card {
+    height: 330px;
+  }
+  
+  .itemcard-component .item-image-container {
+    height: 160px;
+  }
+  
+  .itemcard-component .item-content {
+    padding: 12px;
+    height: 170px;
+  }
+  
+  .itemcard-component .quick-add-btn span {
+    display: none;
+  }
+  
+  .itemcard-component .quick-add-btn {
+    padding: 8px;
+  }
+}

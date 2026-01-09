@@ -1,0 +1,112 @@
+{
+    "id": "JWT-Default-Policy",
+    "name": "JWT-Default-Policy",
+    "org_id": "default",
+    "hmac_enabled": true,
+    "rate": 1000,
+    "per": 60,
+    "quota_max": 10000,
+    "quota_renews": 3600,
+    "access_rights": {
+      "user-service-api": {
+        "api_name": "User Service API",
+        "api_id": "user-service-api",
+        "versions": ["Default"],
+        "allowed_urls": [],
+        "global_headers": {
+          "X-User-UUID": "{{.jwt_sub}}"
+        },
+        "restricted_devices": [],
+        "limit": null,
+        "allowance_scope": ""
+      },
+      "cart-service-api": {
+        "api_name": "Cart Service API",
+        "api_id": "cart-service-api",
+        "versions": ["Default"],
+        "allowed_urls": [],
+        "global_headers": {
+          "X-User-UUID": "{{.jwt_sub}}"
+        },
+        "restricted_devices": [],
+        "limit": null,
+        "allowance_scope": ""
+      },
+      "item-service-api": {
+        "api_name": "Item Service API",
+        "api_id": "item-service-api",
+        "versions": ["Default"],
+        "allowed_urls": [],
+        "global_headers": {
+          "X-Store-ID": "{{.jwt_sub}}",
+          "X-User-UUID": "{{.jwt_sub}}"
+        },
+        "restricted_devices": [],
+        "limit": null,
+        "allowance_scope": ""
+      },
+      "order-service-api": {
+        "api_name": "Order Service API",
+        "api_id": "order-service-api",
+        "versions": ["Default"],
+        "allowed_urls": [],
+        "global_headers": {
+          "X-User-UUID": "{{.jwt_sub}}"
+        },
+        "restricted_devices": [],
+        "limit": null,
+        "allowance_scope": ""
+      },
+      "review-service-api": {
+        "api_name": "Review Service API",
+        "api_id": "review-service-api",
+        "versions": ["Default"],
+        "allowed_urls": [],
+        "global_headers": {
+          "X-User-UUID": "{{.jwt_sub}}"
+        },
+        "restricted_devices": [],
+        "limit": null,
+        "allowance_scope": ""
+      },
+      "saved-service-api": {
+        "api_name": "Saved Items Service API",
+        "api_id": "saved-service-api",
+        "versions": ["Default"],
+        "allowed_urls": [],
+        "global_headers": {
+          "X-User-UUID": "{{.jwt_sub}}"
+        },
+        "restricted_devices": [],
+        "limit": null,
+        "allowance_scope": ""
+      },
+      "store-service-api": {
+        "api_name": "Store Service API",
+        "api_id": "store-service-api",
+        "versions": ["Default"],
+        "allowed_urls": [],
+        "global_headers": {
+          "X-Store-ID": "{{.jwt_sub}}"
+        },
+        "restricted_devices": [],
+        "limit": null,
+        "allowance_scope": ""
+      },
+      "upload-api": {
+        "api_name": "Upload API",
+        "api_id": "upload-api",
+        "versions": ["Default"],
+        "allowed_urls": [],
+        "global_headers": {
+          "X-Store-ID": "{{.jwt_sub}}"
+        },
+        "restricted_devices": [],
+        "limit": null,
+        "allowance_scope": ""
+      }
+    },
+    "active": true,
+    "tags": ["jwt", "microservices", "sepetix"],
+    "key_expires_in": 0
+}

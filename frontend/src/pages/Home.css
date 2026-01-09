@@ -1,0 +1,323 @@
+/* --- Home Page Styles --- */
+.home-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Hero Section --- */
+.home-hero {
+    text-align: center;
+    padding: 120px 40px 140px;
+    background: linear-gradient(135deg,#79c38b,#6fcfcf);
+    margin: 0 0 0px;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    left: 50%;
+    right: 50%;
+    position: relative;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.home-hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: white;
+    z-index: 1;
+    clip-path: polygon(
+        0% 50px,
+        10% 40px,
+        20% 20px,
+        30% 10px,
+        40% 20px,
+        50% 40px,
+        60% 50px,
+        70% 40px,
+        80% 20px,
+        90% 10px,
+        100% 20px,
+        100% 100%,
+        0% 100%
+    );
+}
+
+.hero-text-content {
+    max-width: 750px;
+}
+
+.hero-main-title {
+    font-size: 3.8rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: #ffffff;
+}
+
+.hero-main-subtitle {
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.btn-cta {
+    background-color: #ffffff;
+    color: #465c86;
+    padding: 15px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-cta:hover {
+    background-color: #f1f3f5;
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #ffffff;
+    padding: 15px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #ffffff;
+}
+
+/* --- General Section Styles --- */
+.section-heading {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #2d3748;
+}
+
+.section-subheading {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #718096;
+    margin-bottom: 3rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- New Arrivals Section --- */
+.new-arrivals {
+    padding: 60px 0;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 2rem;
+}
+
+.loading-message, .error-message, .empty-state-message {
+    text-align: center;
+    padding: 40px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    color: #4a5568;
+}
+
+.empty-state-message h3 {
+    margin-bottom: 0.5rem;
+}
+
+/* --- Promotional Banner --- */
+.promo-banner {
+    background: linear-gradient(135deg,#a7bae1,#95d4c8);
+    color: white;
+    padding: 140px 50px;
+    text-align: center;
+    margin: 80px 0;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    left: 50%;
+    right: 50%;
+    position: relative;
+    width: 100vw;
+}
+
+.promo-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: white;
+    z-index: 1;
+    clip-path: polygon(
+        0% 0%,
+        100% 0%,
+        100% 30px,
+        90% 50px,
+        80% 60px,
+        70% 50px,
+        60% 30px,
+        50% 20px,
+        40% 30px,
+        30% 50px,
+        20% 60px,
+        10% 50px,
+        0% 30px
+    );
+}
+
+.promo-banner::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: white;
+    z-index: 1;
+    clip-path: polygon(
+        0% 50px,
+        10% 40px,
+        20% 20px,
+        30% 10px,
+        40% 20px,
+        50% 40px,
+        60% 50px,
+        70% 40px,
+        80% 20px,
+        90% 10px,
+        100% 20px,
+        100% 100%,
+        0% 100%
+    );
+}
+
+.promo-content h3 {
+    font-size: 2.2rem;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+}
+
+.promo-content p {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.btn-promo {
+    background-color: white;
+    color: #5671a2;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-promo:hover {
+    background-color: #f1f3f5;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Why Choose Us Section --- */
+.why-choose-us {
+    padding: 60px 0;
+    background-color: #f8f9fa;
+    margin: 60px -20px 0; /* Extends bg to container edge */
+    padding: 60px 20px;
+}
+
+.features-grid-minimal {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 3rem;
+}
+
+.feature-item {
+    background-color: #ffffff;
+    padding: 2.5rem 2rem;
+    border-radius: 8px;
+    border-top: 4px solid #5671a2;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.feature-item h4 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 0.75rem;
+}
+
+.feature-item p {
+    color: #718096;
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .home-hero {
+        padding: 80px 20px 60px;
+    }
+    .promo-banner {
+        padding: 100px 20px;
+        margin: 80px 0;
+    }
+    .hero-main-title {
+        font-size: 2.8rem;
+    }
+    .hero-main-subtitle {
+        font-size: 1.15rem;
+    }
+    .section-heading {
+        font-size: 2rem;
+    }
+    .hero-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+    .why-choose-us {
+        margin: 60px -20px 0;
+        padding: 40px 20px;
+    }
+}

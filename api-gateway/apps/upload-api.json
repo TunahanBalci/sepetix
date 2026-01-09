@@ -1,0 +1,172 @@
+{
+  "name": "Upload API",  
+  "api_id": "upload-api",
+  "org_id": "default",
+  "definition": {
+    "location": "header",
+    "key": "x-api-version",
+    "strip_path": false
+  },
+  "auth": {
+    "auth_header_name": "Authorization",
+    "use_param": false,
+    "param_name": "",
+    "use_cookie": false,
+    "cookie_name": "",
+    "use_certificate": false
+  },
+  "use_keyless": false,
+  "use_oauth2": false,
+  "use_openid": false,
+  "openid_options": {
+    "providers": [
+      {
+        "issuer": "http://auth-service:3000",
+        "client_ids": {
+          "sepetix-client": "sepetix-secret"
+        }
+      }
+    ],
+    "segregate_by_client": false
+  },
+  "auth_configs": {
+      "jwt": {
+          "name": "",
+          "use_param": false,
+          "param_name": "",
+          "use_cookie": false,
+          "cookie_name": "",
+          "disable_header": false,
+          "auth_header_name": "Authorization",
+          "use_certificate": false,
+          "validate_signature": false,
+          "signature": {
+              "algorithm": "HS256",
+              "header": "",
+              "use_param": false,
+              "param_name": "",
+              "secret": "NTBudU1GZENDTWlhR2ZoOURFdVhvbm9iUnVlTjZVcVYyekdwSk50RHFiTFlEVThHZnc5V2dDRG4yN2FKSDhvd01FblFLZzF6VDF2WENDOGJMdW9ra1ZxNnIwVG1CYzU2Zm5Vbg==",
+              "allowed_clock_skew": 0,
+              "error_code": 0,
+              "error_message": ""
+          }
+      }
+  },
+  "oauth_meta": {
+    "allowed_access_types": [],
+    "allowed_authorize_types": [],
+    "auth_login_redirect": ""
+  },
+  "use_basic_auth": false,
+  "basic_auth": {
+    "disable_caching": false,
+    "cache_ttl": 0,
+    "extract_from_body": false,
+    "body_user_regexp": "",
+    "body_password_regexp": ""
+  },
+  "use_mutual_tls_auth": false,
+  "client_certificates": [],
+  "upstream_certificates": {},
+  "pinned_public_keys": {},
+  "enable_jwt": true,
+  "jwt_signing_method": "hmac",
+  "jwt_source": "NTBudU1GZENDTWlhR2ZoOURFdVhvbm9iUnVlTjZVcVYyekdwSk50RHFiTFlEVThHZnc5V2dDRG4yN2FKSDhvd01FblFLZzF6VDF2WENDOGJMdW9ra1ZxNnIwVG1CYzU2Zm5Vbg==",
+  "jwt_identity_base_field": "sub",
+  "jwt_client_base_field": "",
+  "jwt_policy_base_field": "",
+  "jwt_default_policies": ["JWT-Default-Policy"],
+  "jwt_issued_at_validation_skew": 0,
+  "jwt_expires_at_validation_skew": 0,
+  "jwt_not_before_validation_skew": 0,
+  "jwt_skip_kid": false,
+  "jwt_policy_field_name": "pol",
+  "jwt_disable_issued_at_validation": false,
+  "jwt_disable_expires_at_validation": false,
+  "jwt_disable_not_before_validation": false,
+  "enable_context_vars": false,
+  "version_data": {
+    "not_versioned": true,
+    "versions": {
+      "Default": {
+        "name": "Default",
+        "use_extended_paths": true,
+        "extended_paths": {
+          "transform_headers": [
+            {
+              "delete_headers": [],
+              "add_headers": {
+                "X-Store-ID": "{{.jwt_sub}}",
+                "X-User-UUID": "{{.jwt_sub}}"
+              },
+              "path": "/item-image",
+              "method": "POST",
+              "act_on": true
+            },
+            {
+              "delete_headers": [],
+              "add_headers": {
+                "X-Store-ID": "{{.jwt_sub}}",
+                "X-User-UUID": "{{.jwt_sub}}"
+              },
+              "path": "/item-images/{itemId}",
+              "method": "DELETE",
+              "act_on": true
+            },
+            {
+              "delete_headers": [],
+              "add_headers": {
+                "X-User-UUID": "{{.jwt_sub}}"
+              },
+              "path": "store-image",
+              "method": "POST",
+              "act_on": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "proxy": {
+    "listen_path": "/api/upload/",
+    "target_url": "http://upload-service:3800/",
+    "strip_listen_path": true,
+    "enable_load_balancing": false,
+    "check_host_against_uptime_tests": false,
+    "preserve_host_header": false,
+    "disable_rate_limit": false,
+    "disable_quota": false
+  },
+  "disable_rate_limit": false,
+  "disable_quota": false,
+  "cache_options": {
+    "cache_timeout": 60,
+    "enable_cache": false,
+    "cache_all_safe_requests": false,
+    "cache_response_codes": [],
+    "enable_upstream_cache_control": false,
+    "cache_control_ttl_header": "",
+    "cache_by_headers": []
+  },
+  "session_lifetime": 0,
+  "active": true,
+  "internal": false,
+  "CORS": {
+    "enable": true,
+    "allowed_origins": ["*"],
+    "allowed_methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    "allowed_headers": ["Origin", "Content-Type", "Accept", "Authorization", "X-Requested-With"],
+    "exposed_headers": [],
+    "allow_credentials": true,
+    "max_age": 24,
+    "options_passthrough": false,
+    "debug": false
+  },
+  "domain": "",
+  "certificates": [],
+  "do_not_track": false,
+  "tags": ["upload", "images"],
+  "enable_signature_checking": false,
+  "strip_authorization_data": false,
+  "enable_detailed_recording": false
+}

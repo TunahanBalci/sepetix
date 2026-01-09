@@ -1,0 +1,430 @@
+.itemcard-component.item-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  cursor: pointer;
+  display: block;
+  height: 380px;
+  margin-bottom: 20px;
+}
+
+.itemcard-component.item-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.itemcard-component .item-image-container {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background-color: #f8f9fa;
+}
+
+.itemcard-component .floating-status-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.itemcard-component .floating-status-badge.status-created { background: #fef3c7; color: #92400e; }
+.itemcard-component .floating-status-badge.status-awaiting { background: #dbeafe; color: #1e40af; }
+.itemcard-component .floating-status-badge.status-on-road { background: #e0e7ff; color: #5b21b6; }
+.itemcard-component .floating-status-badge.status-completed { background: #d1fae5; color: #065f46; }
+.itemcard-component .floating-status-badge.status-cancelled { background: #fee2e2; color: #991b1b; }
+
+.itemcard-component .saved-icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 2;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.itemcard-component .saved-icon:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: scale(1.1);
+}
+
+.itemcard-component .saved-icon svg {
+  width: 18px;
+  height: 18px;
+  color: #64748b;
+  transition: color 0.2s ease;
+}
+
+.itemcard-component .saved-icon.saved {
+  background: rgba(239, 68, 68, 0.9);
+}
+
+.itemcard-component .saved-icon.saved svg {
+  color: white;
+}
+
+.itemcard-component .saved-icon.saved:hover {
+  background: rgba(239, 68, 68, 1);
+}
+
+.itemcard-component .saved-icon:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.itemcard-component .item-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.3s ease;
+}
+
+.itemcard-component .leave-review-btn {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  border-radius: 9999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.itemcard-component .leave-review-btn:hover { background: #2563eb; }
+
+.itemcard-component.item-card:hover .item-image {
+  transform: scale(1.05);
+}
+
+.itemcard-component .item-actions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.itemcard-component.item-card:hover .item-actions {
+  opacity: 1;
+}
+
+.itemcard-component .edit-btn, 
+.itemcard-component .delete-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.itemcard-component .edit-btn {
+  background: rgba(59, 130, 246, 0.9);
+  color: white;
+}
+
+.itemcard-component .edit-btn:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 1);
+  transform: scale(1.05);
+}
+
+.itemcard-component .delete-btn {
+  background: rgba(239, 68, 68, 0.9);
+  color: white;
+}
+
+.itemcard-component .delete-btn:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 1);
+  transform: scale(1.05);
+}
+
+.itemcard-component .edit-btn:disabled, 
+.itemcard-component .delete-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.itemcard-component .item-content {
+  padding: 16px;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+}
+
+.itemcard-component .item-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 6px 0;
+  color: #1f2937;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemcard-component .item-description { display: none; }
+
+.itemcard-component .item-price { margin: 0; }
+
+.itemcard-component .item-price .price {
+  font-size: 16px;
+  font-weight: 700;
+  color: #059669;
+}
+
+.itemcard-component .item-meta { display: none; }
+
+.itemcard-component .item-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.itemcard-component .item-rating-row {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #374151;
+}
+
+.itemcard-component .item-rating-row .stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+.itemcard-component .item-rating-row .count {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.itemcard-component .discount-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.itemcard-component .discount-10 { background: #0ea5e9; }
+.itemcard-component .discount-20 { background: #10b981; }
+.itemcard-component .discount-30 { background: #84cc16; }
+.itemcard-component .discount-40 { background: #f59e0b; }
+.itemcard-component .discount-50 { background: #ef4444; }
+.itemcard-component .discount-60 { background: #d946ef; }
+.itemcard-component .discount-70 { background: #8b5cf6; }
+.itemcard-component .discount-80 { background: #22c55e; }
+.itemcard-component .discount-90 { background: #dc2626; }
+
+.itemcard-component .free-shipping-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: #16a34a;
+  color: #fff;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.itemcard-component .item-stock {
+  display: flex;
+  align-items: center;
+}
+
+.itemcard-component .stock-badge {
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.itemcard-component .stock-badge.low-stock {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.itemcard-component .stock-badge.very-low-stock {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.itemcard-component .stock-badge.out-of-stock {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.itemcard-component .additional-images-count { display: none; }
+
+.itemcard-component .quick-add-section {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
+  flex-shrink: 0;
+}
+
+.itemcard-component .quick-add-btn {
+  width: 100%;
+  padding: 10px 12px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.itemcard-component .quick-add-btn:hover:not(:disabled) {
+  background: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.itemcard-component .quick-add-btn:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.itemcard-component .quick-add-btn.adding {
+  background: #10b981;
+  animation: addSuccess 0.6s ease;
+}
+
+@keyframes addSuccess {
+  0% { 
+    background: #3b82f6;
+    transform: scale(1);
+  }
+  50% { 
+    background: #10b981;
+    transform: scale(1.05);
+  }
+  100% { 
+    background: #10b981;
+    transform: scale(1);
+  }
+}
+
+.itemcard-component .quick-add-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.itemcard-component .adding-text {
+  animation: fadeInOut 1s ease;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .itemcard-component.item-card {
+    margin-bottom: 16px;
+    height: 350px;
+  }
+  
+  .itemcard-component .item-image-container {
+    height: 180px;
+  }
+  
+  .itemcard-component .item-content {
+    padding: 14px;
+    height: 170px;
+  }
+  
+  .itemcard-component .item-title {
+    font-size: 13px;
+  }
+  
+  .itemcard-component .item-description { display: none; }
+  
+  .itemcard-component .item-price .price {
+    font-size: 15px;
+  }
+  
+  .itemcard-component .quick-add-btn {
+    padding: 10px;
+    font-size: 12px;
+  }
+  
+  .itemcard-component .item-actions {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .itemcard-component.item-card {
+    height: 330px;
+  }
+  
+  .itemcard-component .item-image-container {
+    height: 160px;
+  }
+  
+  .itemcard-component .item-content {
+    padding: 12px;
+    height: 170px;
+  }
+  
+  .itemcard-component .quick-add-btn span {
+    display: none;
+  }
+  
+  .itemcard-component .quick-add-btn {
+    padding: 8px;
+  }
+}

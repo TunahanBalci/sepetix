@@ -1,0 +1,16 @@
+{
+  "name": "@sepetix/kafka-client",
+  "version": "1.0.0",
+  "description": "Shared Kafka client library for Sepetix microservices",
+  "main": "index.js",
+  "dependencies": {
+    "kafkajs": "^2.2.4",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "scripts": {
+    "test": "jest"
+  }
+}

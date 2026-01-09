@@ -1,0 +1,409 @@
+services:
+  api-gateway:
+    image: tykio/tyk-gateway:v5.9.0-rc7
+    ports:
+      - 8080:8080
+    volumes:
+      - ./api-gateway/tyk.standalone.conf:/opt/tyk-gateway/tyk.conf
+      - ./api-gateway/apps:/opt/tyk-gateway/apps
+      - ./api-gateway/certs:/opt/tyk-gateway/certs
+      - ./api-gateway/policies:/opt/tyk-gateway/policies
+    environment:
+      - TYK_GW_SECRET=${GW_SECRET}
+      - NODE_ENV=production
+      - PORT=3000
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_SOURCE=${JWT_SOURCE}
+      - AUTH_SERVICE_URL=${AUTH_SERVICE_URL}
+      - CART_SERVICE_URL=${CART_SERVICE_URL}
+      - ITEM_SERVICE_URL=${ITEM_SERVICE_URL}
+      - ORDER_SERVICE_URL=${ORDER_SERVICE_URL}
+      - REVIEW_SERVICE_URL=${REVIEW_SERVICE_URL}
+      - SAVED_SERVICE_URL=${SAVED_SERVICE_URL}
+      - STORE_SERVICE_URL=${STORE_SERVICE_URL}
+      - USER_SERVICE_URL=${USER_SERVICE_URL}
+      - TYK_GW_CONFIG_PATH=${GW_CONFIG_PATH}
+    depends_on:
+      - redis
+      - postgres
+      - kafka
+      - auth-service
+      - cart-service
+      - item-service
+      - order-service
+      - review-service
+      - saved-service
+      - store-service
+      - user-service
+      - upload-service
+    networks:
+      - sepetix-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  redis:
+    image: redis:7.4.5-alpine
+    networks:
+      - sepetix-network
+    ports:
+      - 6379:6379
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.4.0
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+    networks:
+      - sepetix-network
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "2181"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  kafka:
+    image: confluentinc/cp-kafka:7.4.0
+    depends_on:
+      zookeeper:
+        condition: service_healthy
+    ports:
+      - "9092:9092"
+      - "9101:9101"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_JMX_PORT: 9101
+      KAFKA_JMX_HOSTNAME: localhost
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: true
+    networks:
+      - sepetix-network
+    healthcheck:
+      test: ["CMD", "cub", "kafka-ready", "-b", "localhost:9092", "1", "5"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 10s
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    depends_on:
+      kafka:
+        condition: service_healthy
+    ports:
+      - "8081:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: sepetix
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
+      KAFKA_CLUSTERS_0_ZOOKEEPER: zookeeper:2181
+    networks:
+      - sepetix-network
+
+  postgres:
+    build: ./services/postgresql
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=sepetix_postgres_2024
+      - AUTH_DB_NAME=${PG_DATABASE_AUTH}
+      - AUTH_DB_USER=${PG_USER_AUTH}
+      - AUTH_DB_PASSWORD=${PG_PASSWORD_AUTH}
+      - CART_DB_NAME=${PG_DATABASE_CART}
+      - CART_DB_USER=${PG_USER_CART}
+      - CART_DB_PASSWORD=${PG_PASSWORD_CART}
+      - ITEM_DB_NAME=${PG_DATABASE_ITEM}
+      - ITEM_DB_USER=${PG_USER_ITEM}
+      - ITEM_DB_PASSWORD=${PG_PASSWORD_ITEM}
+      - ORDER_DB_NAME=${PG_DATABASE_ORDER}
+      - ORDER_DB_USER=${PG_USER_ORDER}
+      - ORDER_DB_PASSWORD=${PG_PASSWORD_ORDER}
+      - REVIEW_DB_NAME=${PG_DATABASE_REVIEW}
+      - REVIEW_DB_USER=${PG_USER_REVIEW}
+      - REVIEW_DB_PASSWORD=${PG_PASSWORD_REVIEW}
+      - SAVED_DB_NAME=${PG_DATABASE_SAVED}
+      - SAVED_DB_USER=${PG_USER_SAVED}
+      - SAVED_DB_PASSWORD=${PG_PASSWORD_SAVED}
+      - STORE_DB_NAME=${PG_DATABASE_STORE}
+      - STORE_DB_USER=${PG_USER_STORE}
+      - STORE_DB_PASSWORD=${PG_PASSWORD_STORE}
+      - USER_DB_NAME=${PG_DATABASE_USER}
+      - USER_DB_USER=${PG_USER_USER}
+      - USER_DB_PASSWORD=${PG_PASSWORD_USER}
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    networks:
+      - sepetix-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    volumes:
+      - /mnt/nfs_share:/app/nfs
+    depends_on:
+      - api-gateway
+    networks:
+      - sepetix-network
+    environment:  
+      - REACT_APP_API_URL=http://localhost:8080
+
+  # Microservices
+  auth-service:
+    build: ./services/auth
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - PG_HOST=postgres
+      - PG_PORT=5432
+      - PG_DATABASE=${PG_DATABASE_AUTH}
+      - PG_USER=${PG_USER_AUTH}
+      - PG_PASSWORD=${PG_PASSWORD_AUTH}
+      - JWT_SECRET=${JWT_SECRET}
+      - TYK_GW_SECRET=${GW_SECRET}
+      - TYK_API_URL=http://api-gateway:8080/tyk
+      - KAFKA_BROKER=kafka:29092
+      - KAFKA_CLIENT_ID=auth-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    networks:
+      - sepetix-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  cart-service:
+    build: ./services/cart
+    ports:
+      - "3002:3002"
+    environment:
+      - PORT=3002
+      - PG_HOST=postgres
+      - PG_PORT=5432
+      - PG_DATABASE=${PG_DATABASE_CART}
+      - PG_USER=${PG_USER_CART}
+      - PG_PASSWORD=${PG_PASSWORD_CART}
+      - KAFKA_BROKER=kafka:29092
+      - KAFKA_CLIENT_ID=cart-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    networks:
+      - sepetix-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  item-service:
+    build: ./services/item
+    ports:
+      - "3003:3003"
+    environment:
+      - PORT=3003
+      - PG_HOST=postgres
+      - PG_PORT=5432
+      - PG_DATABASE=${PG_DATABASE_ITEM}
+      - PG_USER=${PG_USER_ITEM}
+      - PG_PASSWORD=${PG_PASSWORD_ITEM}
+      - KAFKA_BROKER=kafka:29092
+      - KAFKA_CLIENT_ID=item-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    networks:
+      - sepetix-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3003/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  order-service:
+    build: ./services/order
+    ports:
+      - "3004:3004"
+    environment:
+      - PORT=3004
+      - PG_HOST=postgres
+      - PG_PORT=5432
+      - PG_DATABASE=${PG_DATABASE_ORDER}
+      - PG_USER=${PG_USER_ORDER}
+      - PG_PASSWORD=${PG_PASSWORD_ORDER}
+      - KAFKA_BROKER=kafka:29092
+      - KAFKA_CLIENT_ID=order-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    networks:
+      - sepetix-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3004/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  review-service:
+    build: ./services/review
+    ports:
+      - "3005:3005"
+    environment:
+      - PORT=3005
+      - PG_HOST=postgres
+      - PG_PORT=5432
+      - PG_DATABASE=${PG_DATABASE_REVIEW}
+      - PG_USER=${PG_USER_REVIEW}
+      - PG_PASSWORD=${PG_PASSWORD_REVIEW}
+      - KAFKA_BROKER=kafka:29092
+      - KAFKA_CLIENT_ID=review-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    networks:
+      - sepetix-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3005/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  saved-service:
+    build: ./services/saved
+    ports:
+      - "3006:3006"
+    environment:
+      - PORT=3006
+      - PG_HOST=postgres
+      - PG_PORT=5432
+      - PG_DATABASE=${PG_DATABASE_SAVED}
+      - PG_USER=${PG_USER_SAVED}
+      - PG_PASSWORD=${PG_PASSWORD_SAVED}
+      - KAFKA_BROKER=kafka:29092
+      - KAFKA_CLIENT_ID=saved-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    networks:
+      - sepetix-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3006/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  store-service:
+    build: ./services/store
+    ports:
+      - "3007:3007"
+    environment:
+      - PORT=3007
+      - PG_HOST=postgres
+      - PG_PORT=5432
+      - PG_DATABASE=${PG_DATABASE_STORE}
+      - PG_USER=${PG_USER_STORE}
+      - PG_PASSWORD=${PG_PASSWORD_STORE}
+      - KAFKA_BROKER=kafka:29092
+      - KAFKA_CLIENT_ID=store-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    networks:
+      - sepetix-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3007/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  user-service:
+    build: ./services/user
+    ports:
+      - "3008:3008"
+    environment:
+      - PORT=3008
+      - PG_HOST=postgres
+      - PG_PORT=5432
+      - PG_DATABASE=${PG_DATABASE_USER}
+      - PG_USER=${PG_USER_USER}
+      - PG_PASSWORD=${PG_PASSWORD_USER}
+      - KAFKA_BROKER=kafka:29092
+      - KAFKA_CLIENT_ID=user-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    networks:
+      - sepetix-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3008/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  upload-service:
+    build: ./services/upload
+    user: root
+    ports:
+      - "3800:3800"
+    environment:
+      - PORT=3800
+      - KAFKA_BROKER=kafka:29092
+      - KAFKA_CLIENT_ID=upload-service
+    volumes:
+      - /mnt/nfs_share:/app/nfs
+    command: sh -c "npm start"
+    depends_on:
+      kafka:
+        condition: service_healthy
+    networks:
+      - sepetix-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3800/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  sepetix-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

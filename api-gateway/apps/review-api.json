@@ -1,0 +1,90 @@
+{
+  "name": "Review Service API",
+  "slug": "review-service-api",
+  "api_id": "review-service-api",
+  "org_id": "default",
+  "use_keyless": false,
+  "use_jwt": true,
+  "auth_configs": {
+    "jwt": {
+      "disable_header": false,
+      "auth_header_name": "Authorization",
+      "use_certificate": false,
+      "validate_signature": true,
+      "signature": {
+        "algorithm": "HS256",
+        "secret": "NTBudU1GZENDTWlhR2ZoOURFdVhvbm9iUnVlTjZVcVYyekdwSk50RHFiTFlEVThHZnc5V2dDRG4yN2FKSDhvd01FblFLZzF6VDF2WENDOGJMdW9ra1ZxNnIwVG1CYzU2Zm5Vbg=="
+      }
+    }
+  },
+  "auth": {
+    "auth_header_name": "Authorization",
+    "use_certificate": false,
+    "validate_signature": true,
+    "signature": {
+      "algorithm": "HS256",
+      "secret": "NTBudU1GZENDTWlhR2ZoOURFdVhvbm9iUnVlTjZVcVYyekdwSk50RHFiTFlEVThHZnc5V2dDRG4yN2FKSDhvd01FblFLZzF6VDF2WENDOGJMdW9ra1ZxNnIwVG1CYzU2Zm5Vbg=="
+    }
+  },
+  "enable_jwt": true,
+  "jwt_signing_method": "hmac",
+  "jwt_source": "NTBudU1GZENDTWlhR2ZoOURFdVhvbm9iUnVlTjZVcVYyekdwSk50RHFiTFlEVThHZnc5V2dDRG4yN2FKSDhvd01FblFLZzF6VDF2WENDOGJMdW9ra1ZxNnIwVG1CYzU2Zm5Vbg==",
+  "jwt_identity_base_field": "sub",
+  "jwt_policy_field_name": "pol",
+  "jwt_default_policies": ["JWT-Default-Policy"],
+  "version_data": {
+    "not_versioned": true,
+    "versions": {
+      "Default": {
+        "name": "Default",
+        "use_extended_paths": true,
+        "extended_paths": {
+          "ignored": [
+            {
+              "path": "/health",
+              "method_actions": { "GET": { "action": "no_action", "code": 200, "data": "", "headers": {} } }
+            },
+            {
+              "path": "/item/",
+              "method_actions": { "GET": { "action": "no_action", "code": 200, "data": "", "headers": {} } }
+            },
+            {
+              "path": "/user/",
+              "method_actions": { "GET": { "action": "no_action", "code": 200, "data": "", "headers": {} } }
+            },
+            {
+              "path": "/summary",
+              "method_actions": { "GET": { "action": "no_action", "code": 200, "data": "", "headers": {} } }
+            }
+          ],
+          "transform_headers": [
+            { "add_headers": { "X-User-UUID": "{{.jwt_sub}}" }, "path": "/*", "method": "", "act_on": false }
+          ],
+          "validate_json": [
+            { "path": "/", "method": "POST", "schema": { "type": "object", "properties": { "rating": {"type":"number","minimum":0,"maximum":5}, "comment": {"type":"string","maxLength":500}, "item_id": {"type":"string","format":"uuid"} }, "required": ["rating","comment","item_id"] }, "error_response_code": 422 },
+            { "path": "/", "method": "DELETE", "schema": { "type": "object", "properties": { "reviewId": {"type":"string","format":"uuid"} }, "required": ["reviewId"] }, "error_response_code": 422 }
+          ]
+        }
+      }
+    }
+  },
+  "proxy": {
+    "listen_path": "/api/review/",
+    "target_url": "http://review-service:3005",
+    "strip_listen_path": true
+  },
+  "CORS": {
+    "enable": true,
+    "allowed_origins": ["http://localhost:3000"],
+    "allowed_methods": ["GET","POST","DELETE","OPTIONS"],
+    "allowed_headers": ["Origin","X-Requested-With","Content-Type","Accept","Authorization","X-User-UUID"],
+    "allow_credentials": true
+  },
+  "active": true,
+  "enable_context_vars": true,
+  "context_vars": {
+    "x-user-uuid": "{{.jwt_sub}}"
+  }
+}
+
+

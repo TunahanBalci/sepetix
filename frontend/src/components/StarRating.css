@@ -1,0 +1,31 @@
+.star-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.star {
+  background: transparent;
+  border: none;
+  color: #f59e0b;
+  cursor: pointer;
+  padding: 0;
+  line-height: 0;
+}
+
+.star svg {
+  width: 24px;
+  height: 24px;
+}
+
+.star.filled svg {
+  color: #f59e0b;
+}
+
+.star-value {
+  margin-left: 8px;
+  font-weight: 600;
+  color: #374151;
+}
+
+

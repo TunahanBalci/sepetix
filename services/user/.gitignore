@@ -1,0 +1,10 @@
+node_modules
+.env
+.env.test
+env
+env.test
+coverage
+setup-db.sh
+setup-test-db.sh
+setup-db
+setup-test-db

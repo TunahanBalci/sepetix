@@ -1,0 +1,76 @@
+.terms-page-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.terms-hero {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    margin-bottom: 50px;
+}
+
+.terms-hero h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin-bottom: 0.5rem;
+}
+
+.terms-hero p {
+    font-size: 1.1rem;
+    color: #718096;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.terms-content {
+    background-color: #fff;
+    padding: 30px 40px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.terms-content .last-updated {
+    font-size: 0.9rem;
+    color: #718096;
+    margin-bottom: 30px;
+    text-align: right;
+}
+
+.terms-content h2 {
+    font-size: 1.5rem;
+    color: #2d3748;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.terms-content p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #4a5568;
+    margin-bottom: 20px;
+}
+
+.terms-content a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.terms-content a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .terms-hero h1 {
+        font-size: 2.2rem;
+    }
+    .terms-content {
+        padding: 20px;
+    }
+}

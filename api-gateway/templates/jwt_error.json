@@ -1,0 +1,30 @@
+{
+  "error": {
+    "type": "JWT_AUTHENTICATION_ERROR",
+    "message": "JWT Token validation failed",
+    "details": {
+      "reason": "{{.Error}}",
+      "api_id": "{{.APIID}}",
+      "api_name": "{{.APIName}}",
+      "org_id": "{{.OrgID}}",
+      "path": "{{.Path}}",
+      "method": "{{.Method}}",
+      "timestamp": "{{.RequestID}}",
+      "possible_causes": [
+        "Token signature is invalid - check JWT secret configuration",
+        "Token has expired - request a new token",
+        "Token format is incorrect - ensure Bearer prefix is used",
+        "Required claims are missing (sub, pol, iat)",
+        "Policy referenced in token does not exist or is inactive",
+        "API is not configured in the policy access rights"
+      ],
+      "troubleshooting": {
+        "check_token_format": "Ensure Authorization header format: 'Bearer <token>'",
+        "verify_secret": "Confirm JWT secret matches between auth service and gateway",
+        "check_policy": "Verify JWT-Default-Policy exists and includes this API",
+        "validate_claims": "Token must contain 'sub' (user ID), 'pol' (policy), and 'iat' (issued at)"
+      }
+    }
+  },
+  "status": 401
+}

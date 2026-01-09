@@ -1,0 +1,431 @@
+{
+  "name": "Cart Service API",
+  "slug": "cart-service-api",
+  "api_id": "cart-service-api",
+  "org_id": "default",
+  "use_keyless": false,
+  "use_oauth2": false,
+  "use_openid": false,
+  "use_jwt": true,
+  "openid_options": {
+    "providers": [],
+    "segregate_by_client": false
+  },
+  "auth_configs": {
+      "jwt": {
+          "name": "",
+          "use_param": false,
+          "param_name": "",
+          "use_cookie": false,
+          "cookie_name": "",
+          "disable_header": false,
+          "auth_header_name": "Authorization",
+          "use_certificate": false,
+          "validate_signature": true,
+          "signature": {
+              "algorithm": "HS256",
+              "header": "",
+              "use_param": false,
+              "param_name": "",
+              "secret": "NTBudU1GZENDTWlhR2ZoOURFdVhvbm9iUnVlTjZVcVYyekdwSk50RHFiTFlEVThHZnc5V2dDRG4yN2FKSDhvd01FblFLZzF6VDF2WENDOGJMdW9ra1ZxNnIwVG1CYzU2Zm5Vbg==",
+              "allowed_clock_skew": 0,
+              "error_code": 0,
+              "error_message": ""
+          }
+      }
+  },
+  "oauth_meta": {
+    "allowed_access_types": [],
+    "allowed_authorize_types": [],
+    "auth_login_redirect": ""
+  },
+  "auth": {
+    "use_param": false,
+    "param_name": "",
+    "use_cookie": false,
+    "cookie_name": "",
+    "auth_header_name": "Authorization",
+    "use_certificate": false,
+    "validate_signature": true,
+    "signature": {
+      "algorithm": "",
+      "header": "",
+      "secret": "",
+      "allowed_clock_skew": 0,
+      "error_code": 0,
+      "error_message": ""
+    }
+  },
+  "use_basic_auth": false,
+  "basic_auth": {
+    "disable_caching": false,
+    "cache_ttl": 0,
+    "extract_from_body": false,
+    "body_user_regexp": "",
+    "body_password_regexp": ""
+  },
+  "use_mutual_tls_auth": false,
+  "client_certificates": [],
+  "upstream_certificates": {},
+  "pinned_public_keys": {},
+  "enable_jwt": true,
+  "jwt_signing_method": "hmac",
+  "jwt_source": "NTBudU1GZENDTWlhR2ZoOURFdVhvbm9iUnVlTjZVcVYyekdwSk50RHFiTFlEVThHZnc5V2dDRG4yN2FKSDhvd01FblFLZzF6VDF2WENDOGJMdW9ra1ZxNnIwVG1CYzU2Zm5Vbg==",
+  "jwt_identity_base_field": "sub",
+  "jwt_client_base_field": "",
+  "jwt_policy_field_name": "pol",
+  "jwt_default_policies": [
+    "JWT-Default-Policy"
+  ],
+  "jwt_issued_at_validation_skew": 0,
+  "jwt_expires_at_validation_skew": 0,
+  "jwt_not_before_validation_skew": 0,
+  "jwt_skip_kid": false,
+  "jwt_disable_issued_at_validation": false,
+  "jwt_disable_expires_at_validation": false,
+  "jwt_disable_not_before_validation": false,
+  "scopes": {
+    "jwt": {
+      "jwt_scope_claim_name": "scope",
+      "scope_to_policy": {
+        "test/read": "test"
+      }
+    }
+  },
+  "notifications": {
+    "shared_secret": "",
+    "oauth_on_keychange_url": ""
+  },
+  "enable_ip_whitelisting": false,
+  "allowed_ips": [],
+  "enable_ip_blacklisting": false,
+  "blacklisted_ips": [],
+  "definition": {
+    "location": "header",
+    "key": "x-api-version",
+    "strip_path": false
+  },
+  "version_data": {
+    "not_versioned": true,
+    "default_version": "",
+    "versions": {
+      "Default": {
+        "name": "Default",
+        "expires": "",
+        "paths": {
+          "ignored": [],
+          "white_list": [],
+          "black_list": []
+        },
+        "use_extended_paths": true,
+        "extended_paths": {
+          "ignored": [
+            {
+              "path": "/health",
+              "method_actions": {
+                "GET": {
+                  "action": "no_action",
+                  "code": 200,
+                  "data": "",
+                  "headers": {}
+                }
+              }
+            }
+          ],
+          "white_list": [],
+          "black_list": [],
+          "cache": [],
+          "transform": [],
+          "transform_response": [],
+          "transform_jq": [],
+          "transform_jq_response": [],
+          "transform_headers": [
+            {
+              "delete_headers": [],
+              "add_headers": {
+                "X-User-UUID": "{{.jwt_sub}}"
+              },
+              "path": "/*/items",
+              "method": "POST",
+              "act_on": false
+            },
+            {
+              "delete_headers": [],
+              "add_headers": {
+                "X-User-UUID": "{{.jwt_sub}}"
+              },
+              "path": "/*/items/*",
+              "method": "DELETE",
+              "act_on": false
+            },
+            {
+              "delete_headers": [],
+              "add_headers": {
+                "X-User-UUID": "{{.jwt_sub}}"
+              },
+              "path": "/*/items/*",
+              "method": "PUT",
+              "act_on": false
+            },
+            {
+              "delete_headers": [],
+              "add_headers": {
+                "X-User-UUID": "{{.jwt_sub}}"
+              },
+              "path": "/*",
+              "method": "GET",
+              "act_on": false
+            },
+            {
+              "delete_headers": [],
+              "add_headers": {
+                "X-User-UUID": "{{.jwt_sub}}"
+              },
+              "path": "/*/checkout",
+              "method": "POST",
+              "act_on": false
+            },
+            {
+              "delete_headers": [],
+              "add_headers": {
+                "X-User-UUID": "{{.jwt_sub}}"
+              },
+              "path": "/*/clear",
+              "method": "DELETE",
+              "act_on": false
+            }
+          ],
+          "transform_response_headers": [],
+          "hard_timeouts": [],
+          "circuit_breakers": [],
+          "url_rewrites": [],
+          "virtual": [],
+          "size_limits": [],
+          "method_transforms": [],
+          "track_endpoints": [],
+          "do_not_track_endpoints": [],
+          "validate_json": [],
+          "internal": []
+        },
+        "global_headers": {},
+        "global_headers_remove": [],
+        "global_response_headers": {},
+        "global_response_headers_remove": [],
+        "ignore_endpoint_case": false,
+        "global_size_limit": 0,
+        "override_target": ""
+      }
+    }
+  },
+  "hook_references": [],
+  "custom_middleware": {
+    "pre": [],
+    "post": [],
+    "post_key_auth": [],
+    "auth_check": {
+      "name": "",
+      "path": "",
+      "require_session": false,
+      "raw_body_only": false
+    },
+    "response": [],
+    "driver": "",
+    "id_extractor": {
+      "extract_from": "",
+      "extract_with": "",
+      "extractor_config": {}
+    }
+  },
+  "session_lifetime": 0,
+  "session_provider": {
+    "name": "",
+    "storage_engine": "",
+    "meta": {}
+  },
+  "event_handlers": {
+    "events": {}
+  },
+  "enable_batch_request_support": false,
+  "enable_public_signature_validation": false,
+  "response_processors": [],
+  "allowed_domains": [],
+  "disable_quota": false,
+  "quota_max": -1,
+  "quota_renews": 1449051461,
+  "quota_remaining": -1,
+  "quota_renewal_rate": 60,
+  "access_rights_array": [],
+  "disable_rate_limit": false,
+  "rate_limit": -1,
+  "rate_limit_data_source": "",
+  "rate_limit_strategy": "",
+  "rate_limit_smoothing": null,
+  "per": 60,
+  "throttle_interval": -1,
+  "throttle_retry_limit": -1,
+  "max_query_depth": -1,
+  "field_access_rights": {},
+  "introspection_disabled": false,
+  "disable_depth_limit": true,
+  "graphql": {
+    "schema": "",
+    "type_field_configurations": [],
+    "execution_mode": "proxyOnly",
+    "proxy": {
+      "auth_headers": {}
+    },
+    "subgraph": {
+      "sdl": ""
+    },
+    "supergraph": {
+      "subgraphs": [],
+      "merged_sdl": "",
+      "global_headers": {},
+      "disable_query_batching": false
+    },
+    "engine": {
+      "field_configs": [],
+      "data_sources": []
+    },
+    "playground": {
+      "enabled": false,
+      "path": ""
+    }
+  },
+  "hmac_allowed_clock_skew": -1,
+  "hmac_allowed_algorithms": [],
+  "request_signing": {
+    "is_enabled": false,
+    "secret": "",
+    "key_id": "",
+    "algorithm": "",
+    "header_list": [],
+    "certificate_id": "",
+    "signature_header": ""
+  },
+  "base_identity_provided_by": "",
+  "definition_strips_auth_data": false,
+  "dont_set_quota_on_create": false,
+  "expire_analytics_after": 0,
+  "protocol": "",
+  "proxy": {
+    "preserve_host_header": false,
+    "listen_path": "/api/cart/",
+    "target_url": "http://cart-service:3002",
+    "disable_strip_slash": true,
+    "strip_listen_path": true,
+    "enable_load_balancing": false,
+    "target_list": [],
+    "check_host_against_uptime_tests": false,
+    "service_discovery": {
+      "use_discovery_service": false,
+      "query_endpoint": "",
+      "use_nested_query": false,
+      "parent_data_path": "",
+      "data_path": "",
+      "port_data_path": "",
+      "target_path": "",
+      "use_target_list": false,
+      "cache_timeout": 60,
+      "endpoint_returns_list": false
+    },
+    "transport": {
+      "ssl_insecure_skip_verify": false,
+      "ssl_ciphers": [],
+      "ssl_min_version": 0,
+      "ssl_force_common_name_check": false,
+      "proxy_url": ""
+    }
+  },
+  "use_go_plugin_auth": false,
+  "go_plugin_auth_func_name": "",
+  "disable_virtual_path_blobs": true,
+  "virtual_path_blobs": [],
+  "use_go_plugin": false,
+  "go_plugin_function_name": "",
+  "go_plugin_response_function_name": "",
+  "id": "",
+  "custom_middleware_bundle": "",
+  "cache_options": {
+    "cache_timeout": 60,
+    "enable_cache": false,
+    "cache_all_safe_requests": false,
+    "cache_response_codes": [],
+    "enable_upstream_cache_control": false,
+    "cache_key_template": "",
+    "cache_by_headers": []
+  },
+  "enable_ip_filtering": false,
+  "request_id_header_name": "",
+  "use_redis_log": true,
+  "use_sentry": false,
+  "sentry_code": "",
+  "use_syslog": false,
+  "use_logstash": false,
+  "logstash_network_addr": "",
+  "syslog_transport": "",
+  "logstash_transport": "",
+  "syslog_network_addr": "",
+  "enforce_org_data_age": false,
+  "enforce_org_data_detail_logging": false,
+  "enforce_org_quotas": false,
+  "detailed_recording": false,
+  "oauth_refresh_token_expire": 0,
+  "oauth_token_expire": 0,
+  "enable_coprocess_auth": false,
+  "jwt_scope_to_policy_mapping": {},
+  "jwt_scope_claim_name": "",
+  "use_scope_claim_as_policy": false,
+  "certificates": [],
+  "hmac_allowed_clock_skew_list": [],
+  "jwt_client_id_claim_name": "",
+  "jwt_default_policies_list": [],
+  "jwt_expires_at_validation_skew_list": [],
+  "jwt_identity_base_field_list": [],
+  "jwt_issued_at_validation_skew_list": [],
+  "jwt_not_before_validation_skew_list": [],
+  "jwt_policy_field_name_list": [],
+  "jwt_scope_to_policy_mapping_list": [],
+  "CORS": {
+    "enable": true,
+    "allowed_origins": [
+      "http://localhost:3000"
+    ],
+    "allowed_methods": [
+      "GET",
+      "POST",
+      "PUT",
+      "DELETE",
+      "OPTIONS"
+    ],
+    "allowed_headers": [
+      "Origin",
+      "X-Requested-With",
+      "Content-Type",
+      "Accept",
+      "Authorization"
+    ],
+    "exposed_headers": [],
+    "allow_credentials": true,
+    "max_age": 24,
+    "options_passthrough": false,
+    "debug": false
+  },
+  "domain": "",
+  "do_not_track": false,
+  "tags": [
+    "cart",
+    "jwt",
+    "microservice"
+  ],
+  "enable_context_vars": false,
+  "config_data": {},
+  "tag_headers": [],
+  "global_rate_limit": {
+    "rate": 0,
+    "per": 0
+  },
+  "strip_auth_data": false,
+  "internal": false,
+  "active": true
+}

@@ -1,0 +1,61 @@
+{
+  "error": {
+    "type": "JWT_DEBUG_INFO",
+    "message": "JWT Authentication failed - Debug Information",
+    "debug": {
+      "error_type": "{{.Error}}",
+      "api_context": {
+        "api_id": "{{.APIID}}",
+        "api_name": "{{.APIName}}",
+        "org_id": "{{.OrgID}}",
+        "listen_path": "{{.Path}}",
+        "method": "{{.Method}}"
+      },
+      "jwt_configuration": {
+        "signing_method": "HMAC",
+        "identity_field_expected": "sub",
+        "policy_field_expected": "pol",
+        "required_claims": ["sub", "pol", "iat", "exp"]
+      },
+      "common_solutions": {
+        "invalid_signature": {
+          "description": "JWT signature validation failed",
+          "causes": [
+            "Mismatch between JWT secret in auth service and Tyk gateway",
+            "Token was signed with different algorithm (ensure HS256)",
+            "Token was tampered with during transmission"
+          ],
+          "fixes": [
+            "Verify JWT_SECRET environment variable matches in both services",
+            "Check that both services use HS256 algorithm",
+            "Regenerate token from auth service"
+          ]
+        },
+        "missing_policy": {
+          "description": "Policy referenced in JWT token not found",
+          "causes": [
+            "JWT-Default-Policy file missing or corrupted",
+            "Policy org_id mismatch",
+            "Policy not loaded by Tyk gateway"
+          ],
+          "fixes": [
+            "Verify /opt/tyk-gateway/policies/jwt_policy.json exists",
+            "Ensure policy org_id matches API org_id ('default')",
+            "Restart Tyk gateway to reload policies"
+          ]
+        },
+        "token_format": {
+          "description": "Token format or structure invalid",
+          "expected_format": "Authorization: Bearer <jwt_token>",
+          "expected_claims": {
+            "sub": "User ID (string)",
+            "pol": "JWT-Default-Policy",
+            "iat": "Issued at timestamp",
+            "exp": "Expiration timestamp"
+          }
+        }
+      }
+    }
+  },
+  "status": 401
+}
